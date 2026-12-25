@@ -24,7 +24,6 @@ from dataclasses import asdict
 
 import numpy as np
 import torch
-from vllm_rlt import LLM, CacheConfig, ExecutionConfig, ExitConfig, SamplingParams, SchedulerConfig, SpeculativeConfig
 
 from examples.ouro.backend import (
     TokenBatchDriver,
@@ -61,15 +60,26 @@ class OuroRollout(BaseRollout):
         self._request_counter = 0
         self.contract = options.get("contract", "rollout_outputs")
         probability_options = engine_kwargs(self.contract)
-        # The current rollout-only PR has no public publication extension.
-        # Reject it BEFORE constructing a worker, model, or FSDP export stream.
-        require_publication(LLM if backend is None else backend)
-        if backend is not None and backend_logprobs_mode != "raw_logprobs":
-            raise ValueError("injected backend requires explicit backend_logprobs_mode='raw_logprobs'")
-        self.backend = (
-            backend
-            if backend is not None
-            else LLM(
+        if self.contract == "plugin":
+            from examples.ouro.plugin import PluginSampling, create_plugin
+
+            self.sampling_cls = PluginSampling
+        else:
+            from vllm_rlt import SamplingParams
+
+            self.sampling_cls = SamplingParams
+        owns_backend = backend is None
+        if backend is not None:
+            require_publication(backend)
+            if backend_logprobs_mode != "raw_logprobs":
+                raise ValueError("injected backend requires explicit backend_logprobs_mode='raw_logprobs'")
+        elif self.contract == "plugin":
+            backend = create_plugin(self.model_config.local_path, **options.get("plugin", {}))
+        else:
+            from vllm_rlt import LLM, CacheConfig, ExecutionConfig, ExitConfig, SchedulerConfig, SpeculativeConfig
+
+            require_publication(LLM)
+            backend = LLM(
                 self.model_config.local_path,
                 device=device,
                 dtype=torch.bfloat16 if str(device).startswith("cuda") else torch.float32,
@@ -83,7 +93,7 @@ class OuroRollout(BaseRollout):
                 speculative_config=SpeculativeConfig(**options["speculative"]) if options.get("speculative") else None,
                 **probability_options,
             )
-        )
+        self.backend = backend
         self.driver = TokenBatchDriver(self.backend)
         try:
             self.publisher = OuroWeightPublisher(
@@ -92,7 +102,7 @@ class OuroRollout(BaseRollout):
                 use_bf16=str(device).startswith("cuda"),
             )
         except BaseException:
-            if backend is None:
+            if owns_backend:
                 self.driver.close()
             raise
 
@@ -156,7 +166,7 @@ class OuroRollout(BaseRollout):
             **options.get("sampling", {}),
         )
         samples = [
-            SamplingParams(**common, seed=(self.config.seed + self._request_counter + i) % (2**63))
+            self.sampling_cls(**common, seed=(self.config.seed + self._request_counter + i) % (2**63))
             for i in range(len(prompt_lists))
         ]
         outputs = self.driver.generate(prompt_lists, samples, trace_ids=prompts.non_tensor_batch.get("trace_id"))
@@ -168,7 +178,10 @@ class OuroRollout(BaseRollout):
         response_width = self.config.response_length
         device = ids.device
         response = torch.full(
-            (length, response_width), self.model_config.hf_config.pad_token_id or 0, dtype=torch.long, device=device
+            (length, response_width),
+            getattr(self.model_config.hf_config, "pad_token_id", None) or 0,
+            dtype=torch.long,
+            device=device,
         )
         response_mask = torch.zeros_like(response, dtype=torch.bool)
         scores = torch.zeros_like(response, dtype=torch.float32)

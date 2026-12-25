@@ -32,7 +32,6 @@ import numpy as np
 import torch
 import torch.distributed as dist
 from transformers import AutoTokenizer
-from vllm_rlt import LLM
 
 from examples.ouro.backend import require_publication
 from examples.ouro.recipe_utils import (
@@ -133,11 +132,17 @@ def main():
     parser.add_argument("--checkpoint-at", type=int, default=2)
     parser.add_argument("--resume")
     parser.add_argument(
-        "--engine-contract", choices=("rollout_outputs", "prototype", "publication_outputs"), default="rollout_outputs"
+        "--engine-contract",
+        choices=("rollout_outputs", "prototype", "publication_outputs", "plugin"),
+        default="rollout_outputs",
     )
     args = parser.parse_args()
     # No CUDA/distributed initialization or model/export work for an engine
     # whose shared publication extension has not landed yet.
+    if args.engine_contract == "plugin":
+        from vllm import LLM
+    else:
+        from vllm_rlt import LLM
     require_publication(LLM)
     rank, world, local = (int(os.environ[key]) for key in ("RANK", "WORLD_SIZE", "LOCAL_RANK"))
     total = args.prompts_per_step * args.samples_per_prompt
@@ -154,6 +159,7 @@ def main():
         "world_size": world,
         "model_revision": MODEL_REVISION,
         "engine_revision": {
+            "plugin": "dd93dd84ebbf6e308cfe12563ae58503a33bcf83",
             "prototype": PROTOTYPE_REVISION,
             "rollout_outputs": ENGINE_REVISION,
             "publication_outputs": PUBLICATION_REVISION,
@@ -172,7 +178,7 @@ def main():
         model_config = HFModelConfig(
             path=args.model,
             load_tokenizer=False,
-            external_lib="examples.ouro.hf",
+            external_lib="examples.ouro.plugin_hf" if args.engine_contract == "plugin" else "examples.ouro.hf",
             use_remove_padding=True,
             override_config={"attn_implementation": "eager"},
         )

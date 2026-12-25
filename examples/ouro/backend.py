@@ -24,16 +24,16 @@ from uuid import uuid4
 
 
 def _check_contract(contract):
-    if contract not in ("rollout_outputs", "prototype", "publication_outputs"):
+    if contract not in ("rollout_outputs", "prototype", "publication_outputs", "plugin"):
         raise ValueError(
-            f"unknown backend contract {contract!r}; choose 'rollout_outputs', 'prototype', or 'publication_outputs'"
+            f"unknown backend contract {contract!r}; expected rollout_outputs, prototype, publication_outputs or plugin"
         )
 
 
 def selected_logprobs(output, contract="rollout_outputs"):
     """Return the engine's selected probabilities without converting or inventing them."""
     _check_contract(contract)
-    attribute = "logprobs" if contract == "rollout_outputs" else "log_probs"
+    attribute = "logprobs" if contract in ("rollout_outputs", "plugin") else "log_probs"
     try:
         return getattr(output, attribute)
     except AttributeError as exc:
@@ -43,13 +43,13 @@ def selected_logprobs(output, contract="rollout_outputs"):
 def sampling_kwargs(contract="rollout_outputs"):
     """Probability options accepted by this contract's SamplingParams."""
     _check_contract(contract)
-    return {} if contract == "rollout_outputs" else {"logprobs_mode": "raw"}
+    return {} if contract in ("rollout_outputs", "plugin") else {"logprobs_mode": "raw"}
 
 
 def engine_kwargs(contract="rollout_outputs"):
     """Probability options accepted when constructing this contract's engine."""
     _check_contract(contract)
-    return {"logprobs_mode": "raw_logprobs"} if contract == "rollout_outputs" else {}
+    return {"logprobs_mode": "raw_logprobs"} if contract in ("rollout_outputs", "plugin") else {}
 
 
 def require_publication(backend):

@@ -26,7 +26,6 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 from torch.utils.checkpoint import checkpoint
-from vllm_rlt.models.ouro import OuroForCausalLM
 
 
 def input_execution_depths(prompt_length: int, output_depths: list[int], *, max_loops: int) -> list[int]:
@@ -110,7 +109,7 @@ class OuroTrainingModel(nn.Module):
     and FSDP wrapping without expanding physical weights for the four loops.
     """
 
-    def __init__(self, native: OuroForCausalLM):
+    def __init__(self, native: nn.Module):
         super().__init__()
         self.config = native.config
         self.model = replay_backbone(native.model)
@@ -121,6 +120,8 @@ class OuroTrainingModel(nn.Module):
 
     @classmethod
     def from_pretrained(cls, path_or_repo, *, revision=None, device="cpu", dtype=torch.bfloat16):
+        from vllm_rlt.models.ouro import OuroForCausalLM
+
         return cls(OuroForCausalLM.from_pretrained(path_or_repo, revision=revision, device=device, dtype=dtype))
 
     def gradient_checkpointing_enable(self):
