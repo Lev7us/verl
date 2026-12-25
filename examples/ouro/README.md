@@ -12,6 +12,13 @@ checkpoint recovery, per-unit sharded export, and separate-device NIXL P/D
 publication. See [ROUND3.md](ROUND3.md) for measured results and raw evidence;
 [ROUND2.md](ROUND2.md) and [VALIDATION.md](VALIDATION.md) retain earlier evidence.
 
+## RLT plugin migration (2026-12-25)
+
+Use [the plugin recipe and cache controls](PLUGIN.md) for the opt-in
+`--engine-contract plugin` profile on vLLM 0.35.0rc0. It requires the
+[committed-depth extension](https://github.com/InferMatrixLab/vllm-rlt/pull/306).
+The two-GPU results above and October profiles below apply to the older engines.
+
 ## Single-GPU follow-up (2026-10-29)
 
 [GPU_20261029.md](GPU_20261029.md) qualifies the new standalone Ray replica through

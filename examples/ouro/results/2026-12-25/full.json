@@ -1,0 +1,84 @@
+{
+  "config": {
+    "model": "/workspace/phase0/ouro",
+    "output": "/workspace/phase0/results/final/full.json",
+    "steps": 1,
+    "response_length": 16,
+    "prompts_per_step": 4,
+    "samples_per_prompt": 2,
+    "micro_batch": 1,
+    "seed": 123,
+    "lr": 1e-06,
+    "exit_threshold": 1.0,
+    "max_logprob_error": 0.5,
+    "min_behavior_ratio": 0.5,
+    "max_behavior_ratio": 2.0,
+    "checkpoint_dir": null,
+    "checkpoint_at": 2,
+    "resume": null,
+    "engine_contract": "plugin",
+    "world_size": 1,
+    "model_revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "engine_revision": "dd93dd84ebbf6e308cfe12563ae58503a33bcf83"
+  },
+  "torch": "2.14.0+cu130",
+  "iterations": [
+    {
+      "global_step": 1,
+      "rollout_version": 1,
+      "published_version": 2,
+      "rewards": [0.0, 0.3333333333333333, 1.0, 1.0, 1.0, 0.25, 1.0, 1.0],
+      "texts": [
+        " This is an example of a mathematical symbol.",
+        " 4",
+        " 3\n\n34. What is 56 + 2 - ",
+        " 3\n\n**GSE Mathematics 1 Lesson 4: Problem Solving",
+        " 4 (The definition of the field is a partially ordered set with a binary",
+        " 1 + 3 = 4\n\n4. The temperature is initially -",
+        " 5\n\n2. What is 4 + 5?\nAnswer:",
+        " 5\n\n6. **Order of Operations**: The order of operations is:"
+      ],
+      "token_ids": [
+        [669, 314, 354, 1183, 282, 253, 7132, 3573, 30, 0],
+        [216, 36, 0],
+        [216, 35, 1116, 35, 36, 30, 1812, 314, 216, 37, 38, 1232, 216, 34, 731, 216],
+        [216, 35, 198, 198, 828, 55, 6493, 14810, 216, 33, 14524, 216, 36, 42, 15509, 30238],
+        [216, 36, 365, 504, 5278, 282, 260, 1955, 314, 253, 11729, 8885, 932, 351, 253, 11087],
+        [216, 33, 1232, 216, 35, 446, 216, 36, 1116, 36, 30, 378, 2779, 314, 7083, 731],
+        [216, 37, 1116, 34, 30, 1812, 314, 216, 36, 1232, 216, 37, 47, 198, 21350, 42],
+        [216, 37, 1116, 38, 30, 1903, 22977, 282, 19058, 4253, 378, 1686, 282, 4261, 314, 42]
+      ],
+      "exit_depths": [
+        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+        [4, 4, 4],
+        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+      ],
+      "sampling_seeds": [123, 124, 125, 126, 127, 128, 129, 130],
+      "losses_rank0": [0.0659656822681427, -0.019709942862391472, 0.0, 0.0, -0.10454287379980087, 0.10168598592281342, 0.0, 0.0],
+      "grad_norm": 8.801568031311035,
+      "shard_state_sha256": [
+        "d23db137cb891d5b6eb3b2bd95faf6c31a83aaf7b6d9e2e4bb0c74d97677f61a"
+      ],
+      "probability_stats_by_rank": [
+        [0.12715673446655273, 0.8805956244468689, 1.110062837600708]
+      ],
+      "probability_envelope_passed": true,
+      "fp32_master_and_adam": true,
+      "publish_seconds": 0.1836486179381609,
+      "seconds": 47.640133642125875,
+      "peak_allocated_gib_rank0": 22.14387273788452
+    }
+  ],
+  "scope": "standard verl APIs, torchrun recipe",
+  "revision_labels": "Required revisions; actual runtime source/model hashes are recorded with the experiment artifacts",
+  "initial_publication": {
+    "version": 1,
+    "seconds": 0.18608966981992126
+  },
+  "physical_parameters": 1434652673
+}
