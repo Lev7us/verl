@@ -41,7 +41,7 @@ CUDA_VISIBLE_DEVICES="" VLLM_PLUGINS="" OMP_NUM_THREADS=2 HF_HUB_OFFLINE=1 \
   python -m pytest -q examples/ouro/tests/test_{plugin,recipe,backend}.py \
   -k 'not current_cpu_engine_outputs and not current_engine_cannot_claim and not trace_ids_reuse_semantic_trace'
 export CUDA_VISIBLE_DEVICES=0
-bash examples/ouro/run_plugin.sh "$OURO_MODEL" results
+bash examples/ouro/run_ouro_plugin_fsdp.sh "$OURO_MODEL" results
 ```
 
 The CPU selection passed 59 tests and excluded three legacy engine cases.
