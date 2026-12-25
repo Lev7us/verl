@@ -1,0 +1,134 @@
+{
+  "config": {
+    "model": "/workspace/phase0/ouro",
+    "output": "/workspace/phase0/results/final/adaptive.json",
+    "steps": 2,
+    "response_length": 16,
+    "prompts_per_step": 4,
+    "samples_per_prompt": 2,
+    "micro_batch": 1,
+    "seed": 123,
+    "lr": 1e-06,
+    "exit_threshold": 0.5,
+    "max_logprob_error": 0.5,
+    "min_behavior_ratio": 0.5,
+    "max_behavior_ratio": 2.0,
+    "checkpoint_dir": null,
+    "checkpoint_at": 2,
+    "resume": null,
+    "engine_contract": "plugin",
+    "world_size": 1,
+    "model_revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "engine_revision": "dd93dd84ebbf6e308cfe12563ae58503a33bcf83"
+  },
+  "torch": "2.14.0+cu130",
+  "iterations": [
+    {
+      "global_step": 1,
+      "rollout_version": 1,
+      "published_version": 2,
+      "rewards": [0.0, 0.3333333333333333, 1.0, 1.0, 1.0, 0.25, 1.0, 1.0],
+      "texts": [
+        " This is an example of a mathematical symbol.",
+        " 4",
+        " 3\n\n34. What is 56 + 2 - ",
+        " 3\n\n**GSE Mathematics 1 Lesson 4: Problem Solving",
+        " 4 (The definition of the field is a partially ordered set with a binary",
+        " 1 + 3 = 4\n\n4. The temperature is initially -",
+        " 5\n\n2. What is 4 + 5?\nAnswer:",
+        " 5\n\n6. **Order of Operations**: The order of operations is:"
+      ],
+      "token_ids": [
+        [669, 314, 354, 1183, 282, 253, 7132, 3573, 30, 0],
+        [216, 36, 0],
+        [216, 35, 1116, 35, 36, 30, 1812, 314, 216, 37, 38, 1232, 216, 34, 731, 216],
+        [216, 35, 198, 198, 828, 55, 6493, 14810, 216, 33, 14524, 216, 36, 42, 15509, 30238],
+        [216, 36, 365, 504, 5278, 282, 260, 1955, 314, 253, 11729, 8885, 932, 351, 253, 11087],
+        [216, 33, 1232, 216, 35, 446, 216, 36, 1116, 36, 30, 378, 2779, 314, 7083, 731],
+        [216, 37, 1116, 34, 30, 1812, 314, 216, 36, 1232, 216, 37, 47, 198, 21350, 42],
+        [216, 37, 1116, 38, 30, 1903, 22977, 282, 19058, 4253, 378, 1686, 282, 4261, 314, 42]
+      ],
+      "exit_depths": [
+        [4, 4, 4, 4, 3, 4, 4, 4, 4, 4],
+        [4, 3, 4],
+        [4, 3, 3, 3, 3, 3, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2],
+        [4, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 3, 3, 4, 4, 3],
+        [4, 3, 3, 4, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+        [4, 3, 3, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 3, 3, 3],
+        [4, 3, 3, 3, 3, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],
+        [4, 3, 3, 3, 3, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3]
+      ],
+      "sampling_seeds": [123, 124, 125, 126, 127, 128, 129, 130],
+      "losses_rank0": [0.06610863655805588, -0.019804006442427635, 0.0, 0.0, -0.10409370809793472, 0.10265349596738815, 0.0, 0.0],
+      "grad_norm": 8.581414222717285,
+      "shard_state_sha256": [
+        "211392c8ad27d309edcbf9cfa1caf4c12473a61a475fea2888964bccea11b0e4"
+      ],
+      "probability_stats_by_rank": [
+        [0.10464763641357422, 0.9045666456222534, 1.1103193759918213]
+      ],
+      "probability_envelope_passed": true,
+      "fp32_master_and_adam": true,
+      "publish_seconds": 0.3056064750999212,
+      "seconds": 48.588414213154465,
+      "peak_allocated_gib_rank0": 22.14387273788452
+    },
+    {
+      "global_step": 2,
+      "rollout_version": 2,
+      "published_version": 3,
+      "rewards": [1.0, 1.0, 0.14285714285714285, 1.0, 1.0, 1.0, 1.0, 1.0],
+      "texts": [
+        " C) 6\n\nQ3: What is 2 x 4",
+        " 6\n\n**Are You Squared?**\n\n* Which shape is",
+        " The sum of 1 plus 6 is.\n\nQ.2:",
+        " 7\n\n3. If I owe you 8 but I only give you",
+        " 8\n\n**Question 6:** Oliver planted 6 flowers and ",
+        " 8 (since 3³ = 27, 3^7",
+        " 9\n\n**B.** \n**1.** If nxn =",
+        " 9.\n\n### Activity to Fill the Number Chart\nFill in the"
+      ],
+      "token_ids": [
+        [340, 25, 216, 38, 198, 198, 65, 35, 42, 1812, 314, 216, 34, 1792, 216, 36],
+        [216, 38, 198, 198, 828, 9215, 1206, 10382, 1214, 11399, 198, 198, 26, 10366, 3040, 314],
+        [378, 2028, 282, 216, 33, 8055, 216, 38, 314, 30, 198, 198, 65, 30, 34, 42],
+        [216, 39, 1116, 35, 30, 1094, 339, 26202, 346, 216, 40, 564, 339, 805, 1928, 346],
+        [216, 40, 198, 198, 828, 17872, 216, 38, 3967, 19219, 10641, 216, 38, 5504, 284, 216],
+        [216, 40, 365, 22911, 216, 35, 39050, 446, 216, 34, 39, 28, 216, 35, 78, 39],
+        [216, 41, 198, 198, 828, 50, 18333, 216, 198, 828, 33, 18333, 1094, 34474, 94, 446],
+        [216, 41, 30, 198, 198, 3757, 13357, 288, 21173, 260, 10617, 22448, 198, 34958, 281, 260]
+      ],
+      "exit_depths": [
+        [4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 3],
+        [4, 3, 3, 3, 3, 3, 4, 4, 4, 4, 3, 4, 4, 4, 4, 4],
+        [4, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 3, 4, 3],
+        [4, 3, 3, 3, 3, 4, 3, 4, 3, 3, 3, 4, 4, 4, 4, 3],
+        [4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 4],
+        [4, 3, 3, 3, 3, 3, 3, 3, 2, 3, 2, 3, 3, 3, 4, 4],
+        [4, 3, 3, 3, 3, 3, 4, 4, 3, 3, 3, 3, 4, 3, 4, 4],
+        [4, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 3, 3]
+      ],
+      "sampling_seeds": [131, 132, 133, 134, 135, 136, 137, 138],
+      "losses_rank0": [0.0, 0.0, 0.08918870985507965, -0.0881558433175087, 0.0, 0.0, 0.0, 0.0],
+      "grad_norm": 8.636472702026367,
+      "shard_state_sha256": [
+        "256e6a4cf7f3c1808c080e922a9ba586f2f20813f563ffd7f7cfd186bc38ad9f"
+      ],
+      "probability_stats_by_rank": [
+        [0.16260194778442383, 0.8499294519424438, 1.1137405633926392]
+      ],
+      "probability_envelope_passed": true,
+      "fp32_master_and_adam": true,
+      "publish_seconds": 0.15638726903125644,
+      "seconds": 45.413597106933594,
+      "peak_allocated_gib_rank0": 24.47803831100464
+    }
+  ],
+  "scope": "standard verl APIs, torchrun recipe",
+  "revision_labels": "Required revisions; actual runtime source/model hashes are recorded with the experiment artifacts",
+  "initial_publication": {
+    "version": 1,
+    "seconds": 0.19158789422363043
+  },
+  "physical_parameters": 1434652673
+}

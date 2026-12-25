@@ -1,0 +1,344 @@
+{
+  "addition-0.0": {
+    "prompt_tokens": 185,
+    "generated_tokens": 16,
+    "cache_hits": {
+      "off": [0, 0, 0],
+      "on": [0, 128, 128],
+      "chunk-off": [0, 0, 0],
+      "chunk-on": [0, 128, 128]
+    },
+    "off_vs_cold": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "cold_vs_warm": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.0033021438866853714
+    },
+    "off_vs_chunk_off": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.005709309130907059
+    },
+    "chunk_off_vs_chunk_cold": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "chunk_cold_vs_chunk_warm": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "repeats": {
+      "off": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "on": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "chunk-off": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "chunk-on": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      }
+    }
+  },
+  "addition-1.0": {
+    "prompt_tokens": 185,
+    "generated_tokens": 16,
+    "cache_hits": {
+      "off": [0, 0, 0],
+      "on": [0, 128, 128],
+      "chunk-off": [0, 0, 0],
+      "chunk-on": [0, 128, 128]
+    },
+    "off_vs_cold": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "cold_vs_warm": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.0033021438866853714
+    },
+    "off_vs_chunk_off": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.005709309130907059
+    },
+    "chunk_off_vs_chunk_cold": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "chunk_cold_vs_chunk_warm": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "repeats": {
+      "off": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "on": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "chunk-off": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "chunk-on": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      }
+    }
+  },
+  "prose-0.0": {
+    "prompt_tokens": 176,
+    "generated_tokens": 16,
+    "cache_hits": {
+      "off": [0, 0, 0],
+      "on": [0, 128, 128],
+      "chunk-off": [0, 0, 0],
+      "chunk-on": [0, 128, 128]
+    },
+    "off_vs_cold": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "cold_vs_warm": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.07715463638305664
+    },
+    "off_vs_chunk_off": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.13176310062408447
+    },
+    "chunk_off_vs_chunk_cold": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "chunk_cold_vs_chunk_warm": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "repeats": {
+      "off": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "on": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "chunk-off": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "chunk-on": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      }
+    }
+  },
+  "prose-1.0": {
+    "prompt_tokens": 176,
+    "generated_tokens": 16,
+    "cache_hits": {
+      "off": [0, 0, 0],
+      "on": [0, 128, 128],
+      "chunk-off": [0, 0, 0],
+      "chunk-on": [0, 128, 128]
+    },
+    "off_vs_cold": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "cold_vs_warm": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.12064385414123535
+    },
+    "off_vs_chunk_off": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.19426310062408447
+    },
+    "chunk_off_vs_chunk_cold": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "chunk_cold_vs_chunk_warm": {
+      "matching_prefix": 16,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "repeats": {
+      "off": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "on": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "chunk-off": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "chunk-on": {
+        "matching_prefix": 16,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      }
+    }
+  },
+  "synthetic-0.0": {
+    "prompt_tokens": 140,
+    "generated_tokens": 8,
+    "cache_hits": {
+      "off": [0, 0, 0],
+      "on": [0, 128, 128],
+      "chunk-off": [0, 0, 0],
+      "chunk-on": [0, 128, 128]
+    },
+    "off_vs_cold": {
+      "matching_prefix": 8,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "cold_vs_warm": {
+      "matching_prefix": 8,
+      "same_tokens": true,
+      "max_abs_delta": 0.04303848743438721
+    },
+    "off_vs_chunk_off": {
+      "matching_prefix": 8,
+      "same_tokens": true,
+      "max_abs_delta": 0.076751708984375
+    },
+    "chunk_off_vs_chunk_cold": {
+      "matching_prefix": 8,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "chunk_cold_vs_chunk_warm": {
+      "matching_prefix": 8,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "repeats": {
+      "off": {
+        "matching_prefix": 8,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "on": {
+        "matching_prefix": 8,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "chunk-off": {
+        "matching_prefix": 8,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "chunk-on": {
+        "matching_prefix": 8,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      }
+    }
+  },
+  "synthetic-1.0": {
+    "prompt_tokens": 140,
+    "generated_tokens": 8,
+    "cache_hits": {
+      "off": [0, 0, 0],
+      "on": [0, 128, 128],
+      "chunk-off": [0, 0, 0],
+      "chunk-on": [0, 128, 128]
+    },
+    "off_vs_cold": {
+      "matching_prefix": 8,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "cold_vs_warm": {
+      "matching_prefix": 8,
+      "same_tokens": true,
+      "max_abs_delta": 0.039938926696777344
+    },
+    "off_vs_chunk_off": {
+      "matching_prefix": 8,
+      "same_tokens": true,
+      "max_abs_delta": 0.08840751647949219
+    },
+    "chunk_off_vs_chunk_cold": {
+      "matching_prefix": 8,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "chunk_cold_vs_chunk_warm": {
+      "matching_prefix": 8,
+      "same_tokens": true,
+      "max_abs_delta": 0.0
+    },
+    "repeats": {
+      "off": {
+        "matching_prefix": 8,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "on": {
+        "matching_prefix": 8,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "chunk-off": {
+        "matching_prefix": 8,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      },
+      "chunk-on": {
+        "matching_prefix": 8,
+        "same_tokens": true,
+        "max_abs_delta": 0.0
+      }
+    }
+  }
+}
